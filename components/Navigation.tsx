@@ -3,9 +3,11 @@
 import React, { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import Button from './Button'
+import { useReservation } from '@/contexts/ReservationContext'
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const { openModal } = useReservation()
 
   const navLinks = [
     { href: '#menu', label: 'Menu' },
@@ -37,7 +39,7 @@ export default function Navigation() {
                 />
               </a>
             ))}
-            <Button variant="primary" className="ml-4">
+            <Button variant="primary" className="ml-4" onClick={openModal}>
               Reserve Table
             </Button>
           </div>
@@ -69,7 +71,7 @@ export default function Navigation() {
               </a>
             ))}
             <div className="mt-4">
-              <Button variant="primary" className="w-full">
+              <Button variant="primary" className="w-full" onClick={openModal}>
                 Reserve Table
               </Button>
             </div>

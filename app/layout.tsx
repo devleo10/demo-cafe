@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
-import { Kalam, Patrick_Hand } from 'next/font/google'
+import { Permanent_Marker, Gloria_Hallelujah } from 'next/font/google'
+import { ReservationProvider } from '@/contexts/ReservationContext'
 import './globals.css'
 
-const kalam = Kalam({
-  weight: '700',
+const permanentMarker = Permanent_Marker({
+  weight: '400',
   subsets: ['latin'],
   variable: '--font-heading',
 })
 
-const patrickHand = Patrick_Hand({
+const gloriaHallelujah = Gloria_Hallelujah({
   weight: '400',
   subsets: ['latin'],
   variable: '--font-body',
@@ -26,8 +27,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${kalam.variable} ${patrickHand.variable} font-body antialiased`}>
-        {children}
+      <body className={`${permanentMarker.variable} ${gloriaHallelujah.variable} font-body antialiased`}>
+        <ReservationProvider>
+          {children}
+        </ReservationProvider>
       </body>
     </html>
   )
