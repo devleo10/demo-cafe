@@ -18,8 +18,8 @@ const config: Config = {
         'post-it': '#fff9c4',
       },
       fontFamily: {
-        heading: ['Kalam', 'cursive'],
-        body: ['Patrick Hand', 'cursive'],
+        heading: ['var(--font-heading)', 'cursive'],
+        body: ['var(--font-body)', 'cursive'],
       },
       boxShadow: {
         'hard': '4px 4px 0px 0px #2d2d2d',

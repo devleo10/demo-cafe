@@ -8,6 +8,16 @@
     background-image: radial-gradient(#e5e0d8 1px, transparent 1px);
     background-size: 24px 24px;
   }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+    letter-spacing: 0.02em;
+  }
+  
+  p, span, div, button, input, textarea, label {
+    @apply font-body;
+    letter-spacing: 0.01em;
+  }
 }
 
 @layer utilities {
