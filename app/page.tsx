@@ -1,15 +1,22 @@
+'use client'
+
 import Navigation from '@/components/Navigation'
 import Button from '@/components/Button'
 import Card from '@/components/Card'
 import Input from '@/components/Input'
 import Textarea from '@/components/Textarea'
+import ReservationModal from '@/components/ReservationModal'
+import { useReservation } from '@/contexts/ReservationContext'
 import Image from 'next/image'
 import { ArrowRight, Coffee, Clock, MapPin, Calendar, Users, Star, Phone, Mail, Instagram, Facebook } from 'lucide-react'
 
 export default function Home() {
+  const { isOpen, openModal, closeModal } = useReservation()
+
   return (
     <main className="min-h-screen">
       <Navigation />
+      <ReservationModal isOpen={isOpen} onClose={closeModal} />
       
       {/* Hero Section */}
       <section className="pt-24 md:pt-32 pb-20 px-6">
@@ -28,7 +35,7 @@ export default function Home() {
                 <Button variant="primary">
                   View Menu
                 </Button>
-                <Button variant="secondary">
+                <Button variant="secondary" onClick={openModal}>
                   Reserve Table
                 </Button>
               </div>
